@@ -137,6 +137,7 @@ function render() {
   $('sources').replaceChildren(...Object.values(SOURCES).map(([name, url]) => el('li', {}, el('a', { href: url, target: '_blank', rel: 'noreferrer' }, name))));
   const items = Object.values(recall('items', {})), [c, d] = recall('checks', [0, 0]);
   $('results').textContent = t('resultsText', { a: items.filter(Boolean).length, b: items.length, c, d });
+  showProgress($('results'), [[...bothNames('modePack'), items.filter(Boolean).length, items.length], [...bothNames('modeCheck'), c, d]]);
   ({ pack: viewPack, check: viewCheck, list: viewList })[mode]();
 }
 document.querySelectorAll('#modes button').forEach((b) => { b.onclick = () => go(b.dataset.mode); });
