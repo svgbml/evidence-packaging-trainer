@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Sporen Verpakken</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<header>
+  <h1 data-t="app"></h1>
+  <nav id="modes">
+    <button type="button" data-mode="pack" data-t="modePack"></button>
+    <button type="button" data-mode="check" data-t="modeCheck"></button>
+    <button type="button" data-mode="list" data-t="modeList"></button>
+  </nav>
+  <div class="end">
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+  </div>
+</header>
+<p id="status" role="status"></p>
+<main id="main"></main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="rulesTitle"></h3><ul id="rules"></ul>
+  <h3 data-t="resultsTitle"></h3>
+  <p id="results"></p>
+  <button type="button" id="clear" data-t="clear"></button>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourcesTitle"></h3><ul id="sources"></ul>
+  <h3><label for="theme" data-t="theme"></label></h3><select id="theme"></select>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="tick"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
